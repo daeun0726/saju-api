@@ -94,15 +94,11 @@ export default function handler(req, res) {
     const 올해 = new Date().getFullYear()
     const 세운 = `${SEWUN_TABLE[올해]} (${올해})`
 
-    // 8. 월운 (전월 / 이번달 / 다음달)
-    const now = new Date()
+    // 8. 월운 (올해 1월 ~ 12월)
+    const 올해년도 = new Date().getFullYear()
     const 월운 = []
-    for (let i = -1; i <= 1; i++) {
-      let m = now.getMonth() + 1 + i
-      let y = now.getFullYear()
-      if (m < 1)  { m += 12; y-- }
-      if (m > 12) { m -= 12; y++ }
-      월운.push(`${getWolun(y, m)} (${m}월)`)
+    for (let m = 1; m <= 12; m++) {
+      월운.push(`${getWolun(올해년도, m)} (${m}월)`)
     }
 
     res.status(200).json({ 사주4주, 일간, 오행분포, 십신, 합충, 세운, 월운 })
